@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Desert Signal — an observatory of arid environments. Explore modeled weather, atmospheric dust, sunlight and archival satellite imagery.">
+    <meta name="theme-color" content="#16130f">
+    <title>Desert Signal — Terrestrial Observatory</title>
+    <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead">
+        <a href="#main" class="brand"><span class="brand-mark" aria-hidden="true"></span> Desert Signal</a>
+        <nav aria-label="Observatory">
+            <a href="#surface">Surface</a>
+            <a href="#outlook">Outlook</a>
+            <a href="#atmosphere">Atmosphere</a>
+        </nav>
+        <div class="header-actions">
+            <button type="button" class="utility-button" id="export" disabled>Export JSON</button>
+            <button type="button" class="utility-button refresh" id="refresh" disabled>↻ Refresh</button>
+        </div>
+    </header>
+
+    <main id="main" class="page-shell">
+        <div class="region-bar">
+            <div class="region-label">Observation region</div>
+            <div id="region-buttons" class="region-buttons" role="group" aria-label="Select desert region"></div>
+        </div>
+        <p id="startup-error" class="feed-status unavailable" role="alert" hidden></p>
+
+        <section class="hero" aria-labelledby="region-name">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="signal" aria-hidden="true"></span> ARID ENVIRONMENTS OBSERVATORY</p>
+                <h1 id="region-name">Sahara<span>.</span></h1>
+                <p id="region-site" class="site-name">Grand Erg Oriental · Algeria / Tunisia</p>
+                <p id="region-coordinate" class="coordinates">31.2500° N / 7.5000° E</p>
+                <div class="hero-reading">
+                    <div class="reading-label">MODELED AIR TEMPERATURE · 2 M</div>
+                    <div class="temperature"><span id="temperature">—</span><span class="temperature-unit">°C</span></div>
+                    <p class="condition" id="condition">Retrieving modeled conditions</p>
+                    <p class="feed-status loading" id="weather-status" aria-live="polite">Loading weather feed…</p>
+                    <p class="model-detail" id="weather-model">Model location and time will appear here.</p>
+                </div>
+            </div>
+
+            <figure class="image-figure">
+                <div class="image-wrap">
+                    <img id="landscape" src="assets/images/sahara.jpg" alt="Sand dunes meet dark rocky hills in Algeria's Grand Erg Oriental.">
+                    <div class="image-tag">NASA EARTH OBSERVATORY <span>／</span> ARCHIVE</div>
+                </div>
+                <figcaption class="image-caption">
+                    <div>
+                        <a id="image-source" class="image-title" href="https://science.nasa.gov/earth/earth-observatory/grand-erg-oriental-algeria-92232/" target="_blank" rel="noopener noreferrer">Grand Erg Oriental, Algeria ↗︎</a>
+                        <span id="image-date">Captured 2017-10-31 · ISS EarthKAM photograph</span>
+                        <span id="image-credit">NASA / ISS EarthKAM, Earth Observatory</span>
+                    </div>
+                    <div class="image-note">Regional archive image, not a live view of the model point.</div>
+                </figcaption>
+            </figure>
+        </section>
+
+        <section id="surface" class="section-block">
+            <div class="section-heading">
+                <h2>Surface conditions</h2>
+                <a class="source" href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">Open-Meteo weather ↗︎</a>
+            </div>
+            <div class="surface-grid">
+                <div class="metric">
+                    <div class="metric-label">RELATIVE HUMIDITY · 2 M</div>
+                    <div class="value"><span id="humidity">—</span><small>%</small></div>
+                    <div class="humidity-track"><span id="humidity-fill"></span></div>
+                </div>
+                <div class="metric wind-metric">
+                    <div class="metric-label">WIND SPEED · 10 M</div>
+                    <div class="value"><span id="wind">—</span><small>km/h</small></div>
+                    <div class="metric-note" id="wind-direction">Direction unavailable</div>
+                    <div class="compass" aria-hidden="true"><span>N</span><div id="wind-arrow" class="compass-arrow"></div></div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">WIND GUSTS · 10 M</div>
+                    <div class="value"><span id="gusts">—</span><small>km/h</small></div>
+                    <div class="metric-note">Modeled gusts</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">CLOUD COVER</div>
+                    <div class="value"><span id="cloud">—</span><small>%</small></div>
+                    <div class="metric-note" id="precipitation">Precipitation —</div>
+                </div>
+            </div>
+
+            <article class="daylight-panel panel">
+                <div class="daylight-top">
+                    <div>
+                        <p class="eyebrow">SOLAR DAY</p>
+                        <h3 id="daylight-date">Daylight duration</h3>
+                    </div>
+                    <strong id="daylight">—</strong>
+                </div>
+                <div class="day-track" id="day-track" role="img" aria-label="Daylight timeline">
+                    <span id="day-lit" class="day-lit"></span>
+                    <span id="day-now" class="day-now"></span>
+                </div>
+                <div class="day-labels">
+                    <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span>
+                </div>
+                <div class="day-summary">
+                    <div><span class="metric-label">SUNRISE · LOCAL</span><strong id="sunrise">—</strong></div>
+                    <div><span class="metric-label">SUNSET · LOCAL</span><strong id="sunset">—</strong></div>
+                    <div><span class="metric-label">DAILY LOW / HIGH</span><strong id="daily-range">—</strong></div>
+                    <div><span class="metric-label">DAILY PRECIPITATION</span><strong id="daily-precip">—</strong></div>
+                </div>
+                <p class="panel-note">The marker denotes the weather model time. Sunrise, sunset and daily forecasts are for the selected site's local calendar day.</p>
+            </article>
+        </section>
+
+        <section id="outlook" class="section-block">
+            <div class="section-heading">
+                <h2>24-hour outlook</h2>
+                <span class="section-aside" id="outlook-period">Hourly model forecast · local time</span>
+            </div>
+            <div class="charts-grid">
+                <article class="panel chart-panel">
+                    <div class="panel-heading"><h3>Temperature</h3><span class="chart-unit">°C</span></div>
+                    <p class="chart-stat" id="temp-summary">—</p>
+                    <canvas id="temperature-chart" class="chart-canvas" role="img" aria-label="Hourly temperature forecast"></canvas>
+                </article>
+                <article class="panel chart-panel">
+                    <div class="panel-heading"><h3>Solar radiation</h3><span class="chart-unit">W/m²</span></div>
+                    <p class="chart-stat" id="solar-summary">—</p>
+                    <canvas id="solar-chart" class="chart-canvas" role="img" aria-label="Hourly average shortwave solar radiation forecast"></canvas>
+                    <p class="panel-note">Global shortwave radiation averaged over the preceding hour.</p>
+                </article>
+            </div>
+            <details class="data-details">
+                <summary>View hourly weather data</summary>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>Local time</th><th>Temperature (°C)</th><th>Wind (km/h)</th><th>Radiation (W/m²)</th><th>Precipitation (mm)</th></tr></thead>
+                        <tbody id="weather-table"><tr><td colspan="5">No hourly data available.</td></tr></tbody>
+                    </table>
+                </div>
+            </details>
+        </section>
+
+        <section id="atmosphere" class="section-block">
+            <div class="section-heading">
+                <h2>Air &amp; aerosols</h2>
+                <a class="source" href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener noreferrer">Open-Meteo / CAMS ↗︎</a>
+            </div>
+            <p class="feed-status loading" id="air-status" aria-live="polite">Loading atmospheric composition feed…</p>
+            <p class="model-detail" id="air-model">Global CAMS model grid</p>
+            <div class="air-grid">
+                <article class="panel air-metrics">
+                    <div class="air-current">
+                        <div class="dust-reading">
+                            <div class="metric-label">MODELED DUST CONCENTRATION</div>
+                            <div class="value"><span id="dust">—</span><small>µg/m³</small></div>
+                            <p class="panel-note">Provider-defined dust variable, near the surface.</p>
+                        </div>
+                        <div class="air-secondary">
+                            <div><span class="metric-label">PM10</span><strong id="pm10">—</strong><small>µg/m³</small></div>
+                            <div><span class="metric-label">PM2.5</span><strong id="pm25">—</strong><small>µg/m³</small></div>
+                            <div><span class="metric-label">AEROSOL OPTICAL DEPTH</span><strong id="aod">—</strong><small>Dimensionless · 550 nm</small></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="panel chart-panel">
+                    <div class="panel-heading"><h3>Dust outlook</h3><span class="chart-unit">µg/m³</span></div>
+                    <p class="chart-stat" id="dust-summary">—</p>
+                    <canvas id="dust-chart" class="chart-canvas" role="img" aria-label="Hourly modeled dust concentration forecast"></canvas>
+                    <p class="panel-note" id="dust-period">24 hourly model values · local time</p>
+                </article>
+            </div>
+            <p class="data-disclaimer">Weather and air composition are model estimates, not direct measurements at the selected point. CAMS resolution is regional-scale; dust and particulate forecasts are not local air-quality or dust-storm warnings.</p>
+        </section>
+
+        <footer class="site-footer">
+            <div>
+                <a href="#main" class="brand"><span class="brand-mark" aria-hidden="true"></span> Desert Signal</a>
+                <p>Open scientific data · Static observatory</p>
+            </div>
+            <div class="footer-links">
+                <a href="https://science.nasa.gov/earth/earth-observatory/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory</a>
+                <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+                <a href="https://atmosphere.copernicus.eu/" target="_blank" rel="noopener noreferrer">Copernicus CAMS</a>
+                <a href="LICENSE">GPLv3</a>
+            </div>
+        </footer>
+    </main>
+    <noscript><p class="noscript">JavaScript is required to retrieve and display scientific data.</p></noscript>
+    <script type="module" src="assets/app.js"></script>
+</body>
+</html>
