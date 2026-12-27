@@ -1,0 +1,80 @@
+[
+  {
+    "id": "sahara",
+    "title": "Grand Erg Oriental, Algeria",
+    "date": "2017-10-31",
+    "instrument": "ISS EarthKAM photograph",
+    "credit": "NASA / ISS EarthKAM, Earth Observatory",
+    "alt": "Sand dunes meet dark rocky hills in the Grand Erg Oriental of Algeria.",
+    "source": "https://science.nasa.gov/earth/earth-observatory/grand-erg-oriental-algeria-92232/",
+    "image": "assets/images/sahara.jpg",
+    "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/92000/92232/CCFID_152293_2017304121045_IMAGE.jpg?w=1600&fit=clip",
+    "width": 1600,
+    "height": 1067
+  },
+  {
+    "id": "arabian",
+    "title": "Ar Rub’ al Khali Sand Sea",
+    "date": "2011-05-16",
+    "instrument": "ISS astronaut photograph",
+    "credit": "NASA, Earth Observatory / ISS Crew Earth Observations",
+    "alt": "Linear reddish-brown dunes and pale interdune salt flats in the Empty Quarter.",
+    "source": "https://science.nasa.gov/earth/earth-observatory/ar-rub-al-khali-sand-sea-arabian-peninsula-50744/",
+    "image": "assets/images/arabian.jpg",
+    "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/50000/50744/ISS027-E-034290.jpg?w=1600&fit=clip",
+    "width": 1600,
+    "height": 1067
+  },
+  {
+    "id": "namib",
+    "title": "Where the Dunes End",
+    "date": "2019-11-13",
+    "instrument": "Landsat 8 OLI",
+    "credit": "NASA Earth Observatory / Joshua Stevens, USGS Landsat",
+    "alt": "The red Namib Sand Sea meets bare rocky terrain near the Kuiseb River.",
+    "source": "https://science.nasa.gov/earth/earth-observatory/where-the-dunes-end-146064/",
+    "image": "assets/images/namib.jpg",
+    "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/146000/146064/namibia_oli_2019317_1.jpg?w=1600&fit=clip",
+    "width": 1600,
+    "height": 1067
+  },
+  {
+    "id": "atacama",
+    "title": "Salar de Atacama, Chile",
+    "date": "2002-03-21",
+    "instrument": "Landsat 7 ETM+ (false color)",
+    "credit": "NASA Earth Observatory / Jesse Allen, USGS Landsat",
+    "alt": "False-color Landsat image of the Salar de Atacama salt flat and surrounding mountains.",
+    "source": "https://science.nasa.gov/earth/earth-observatory/salar-de-atacama-chile-76518/",
+    "image": "assets/images/atacama.jpg",
+    "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/76000/76518/atacama_etm_2002080.jpg?w=1600&fit=clip",
+    "width": 1600,
+    "height": 1600
+  },
+  {
+    "id": "gobi",
+    "title": "Gobi Dust Storm",
+    "date": "2011-04-29",
+    "instrument": "Aqua MODIS (natural color)",
+    "credit": "NASA / Jeff Schmaltz, MODIS Rapid Response Team",
+    "alt": "Historical MODIS image showing a broad plume of dust crossing the Gobi Desert.",
+    "source": "https://science.nasa.gov/earth/earth-observatory/gobi-dust-storm-50408/",
+    "image": "assets/images/gobi.jpg",
+    "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/50000/50408/gobi_amo_2011119.jpg?w=1600&fit=clip",
+    "width": 1600,
+    "height": 1067
+  },
+  {
+    "id": "mojave",
+    "title": "Death Valley National Park",
+    "date": "2000-06-11 / 2000-07-20",
+    "instrument": "Landsat 7 ETM+ (composite)",
+    "credit": "NASA Earth Observatory, USGS Landsat",
+    "alt": "Death Valley and surrounding desert mountains, in a composite Landsat image.",
+    "source": "https://science.nasa.gov/earth/earth-observatory/death-valley-national-park-6470/",
+    "image": "assets/images/mojave.jpg",
+    "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/6000/6470/deathvalley_l7_2000193.jpg?w=1600&fit=clip",
+    "width": 1600,
+    "height": 1200
+  }
+]

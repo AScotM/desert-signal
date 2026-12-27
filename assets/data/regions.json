@@ -1,0 +1,86 @@
+[
+  {
+    "id": "sahara",
+    "name": "Sahara",
+    "site": "Grand Erg Oriental",
+    "region": "Algeria / Tunisia",
+    "lat": 31.25,
+    "lon": 7.5,
+    "bbox": [
+      5.5,
+      30.05,
+      9.5,
+      32.45
+    ]
+  },
+  {
+    "id": "arabian",
+    "name": "Arabian",
+    "site": "Rub’ al Khali",
+    "region": "Arabian Peninsula",
+    "lat": 20.25,
+    "lon": 50.55,
+    "bbox": [
+      48.55,
+      19.05,
+      52.55,
+      21.45
+    ]
+  },
+  {
+    "id": "namib",
+    "name": "Namib",
+    "site": "Sossusvlei",
+    "region": "Namibia",
+    "lat": -24.73,
+    "lon": 15.29,
+    "bbox": [
+      13.29,
+      -25.93,
+      17.29,
+      -23.53
+    ]
+  },
+  {
+    "id": "atacama",
+    "name": "Atacama",
+    "site": "Salar de Atacama region",
+    "region": "Chile",
+    "lat": -23.86,
+    "lon": -69.1,
+    "bbox": [
+      -71.1,
+      -25.06,
+      -67.1,
+      -22.66
+    ]
+  },
+  {
+    "id": "gobi",
+    "name": "Gobi",
+    "site": "Khongoryn Els region",
+    "region": "Mongolia",
+    "lat": 43.75,
+    "lon": 102.25,
+    "bbox": [
+      100.25,
+      42.55,
+      104.25,
+      44.95
+    ]
+  },
+  {
+    "id": "mojave",
+    "name": "Mojave",
+    "site": "Death Valley region",
+    "region": "United States",
+    "lat": 36.24,
+    "lon": -116.82,
+    "bbox": [
+      -118.82,
+      35.04,
+      -114.82,
+      37.44
+    ]
+  }
+]
